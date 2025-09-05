@@ -1,0 +1,84 @@
+who-should-i-talk-to/
+ ├─ index.html        ← your main code (the one I rewrote for you)
+ └─ images/
+      └─ risd-logo.png
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Who Should I Talk To?</title>
+  <link rel="preload" href="images/risd-logo.png" as="image">
+  <style>
+    body::before {
+      content: "";
+      background-image: url("images/risd-logo.png");
+      background-repeat: no-repeat;
+      background-size: 53%;
+      background-position: center;
+      opacity: .1;
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 0;
+    }
+
+    .logo-rain {
+      position: fixed;
+      top: -100px;
+      width: 60px;
+      height: 60px;
+      opacity: 0.75;
+      pointer-events: none;
+      z-index: 2;
+      animation: fall 3s linear forwards;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.75;
+      }
+      100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Who Should I Talk To?</h1>
+
+  <script>
+    function createFallingLogo() {
+      const img = document.createElement("img");
+      img.src = "images/risd-logo.png"; // <-- now loads from images/ folder
+      img.className = "logo-rain";
+      img.style.left = Math.random() * window.innerWidth + "px";
+      img.style.animationDuration = 2 + Math.random() * 2 + "s";
+      img.style.transform = `rotate(${Math.random() * 360}deg)`;
+      const size = 40 + Math.random() * 30;
+      img.style.width = `${size}px`;
+      img.style.height = `${size}px`;
+
+      document.body.appendChild(img);
+
+      setTimeout(() => {
+        img.remove();
+      }, 4000);
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.code === "Space") {
+        e.preventDefault();
+        for (let i = 0; i < 10; i++) {
+          setTimeout(createFallingLogo, i * 100);
+        }
+      }
+    });
+  </script>
+</body>
+</html>
